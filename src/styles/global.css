@@ -62,4 +62,62 @@ select,
 /*******************************/
 body {
   background-color: var(--color-light);
+  color: var(--color-dark);
+}
+/* Typografi************************************************/
+h1 {
+  font-family: "Shantell Sans";
+  font-weight: 500;
+  font-size: 40px;
+  text-transform: uppercase;
+}
+h2 {
+  font-family: "Alan Sans";
+  font-weight: 600;
+  font-size: 32px;
+}
+h3 {
+  font-family: "Alan Sans";
+  font-weight: 500;
+  font-size: 24px;
+}
+h4 {
+  font-family: "Alan Sans";
+  font-weight: 500;
+  font-size: 20px;
+}
+p {
+  font-family: "Alan Sans";
+  font-weight: 400;
+  font-size: 16px;
+}
+p.atten {
+  font-family: "Alan Sans";
+  font-weight: 400;
+  font-size: 18px;
+}
+p.fireogtyve {
+  font-weight: 500;
+  font-size: 24px;
+}
+
+a {
+  font-family: "Alan Sans";
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--color-light);
+  text-decoration: none;
+}
+/* Desktop ****************************************/
+h1 {
+  font-size: 44px;
+}
+h2 {
+  font-size: 36px;
+}
+h3 {
+  font-size: 42px;
+}
+h4 {
+  font-size: 24px;
 }

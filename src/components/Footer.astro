@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-rund-hvid.webp'; 
+import logoGreen from '../assets/logo-rund-green.webp'; 
+import fokus from '../assets/fokuspaadyr-logo.webp';
+---
+ <footer>
+    <div class="footernav">
+        <div class="indhold">
+            <div class="kontakt">
+                <p class="fireogtyve">Kontakt</p>
+                <span class="linje"></span>
+                <div class="flex"><a class="hovereffekt" href="https://maps.app.goo.gl/c2tLpdJtC4cVHA2S8">Østerbrogade 33, 2100 København Ø</a></div>
+                <div class="flex"><p>Telefon:</p>&nbsp; <a class="hovereffekt" href="tel:+45 35383727">35 38 37 27</a></div>
+            <div class="flex"><p>E-mail:</p>&nbsp; <a class="hovereffekt" href="mailto:oesterbrodyrehandel@gmail.com">oesterbrodyrehandel@gmail.com</a></div>
+            </div>
+            <div class="tider">
+                <p class="fireogtyve">Åbningstider</p>
+                <span class="linje"></span>
+                <div class="flex"><p>Man - fre</p><p>10:00 - 18:00</p></div>
+                <span class="linje-s"></span>
+                <div class="flex"><p>Lørdag</p><p>10:00 - 15:00</p></div>
+                <span class="linje-s"></span>
+                <div class="flex"><p>Søndag</p><p><strong>Lukket</strong></p></div>
+            </div>
+            <a href="/" class="logo">
+                <Image src={logo} alt="Logo af Østerbro Dyrehandel, et fabeldyr der ligner en blanding af et bæltedyr, fisk, skildpadde. Ved siden af dyret står der Østerbro Dyrehandel, med en håndtegnet skrift." />
+                <Image class="logoHover" src={logoGreen} alt="Logo af Østerbro Dyrehandel, et fabeldyr der ligner en blanding af et bæltedyr, fisk, skildpadde. Ved siden af dyret står der Østerbro Dyrehandel, med en håndtegnet skrift." />
+            </a>
+            <Image class="fokuspaadyr" src={fokus} alt="Mærkat der viser man er medlem af foreningen: Fokus på dyr" />
+            <span class="linje-span"></span>
+            <p class="copyright">&copy; 2026 Østerbro Dyrehandel. Alle rettigheder forbeholdes.</p>
+        </div>
+    </div>
+ </footer>
+ <style>
+    footer {
+        background-color: var(--color-green950);
+        color: var(--color-light);
+    }
+    .indhold {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 3rem 1.5rem 2rem;
+        width: 100%;
+        max-width: 1232px;
+        place-self: center;
+        gap: 2rem;
+        align-items: center;
+    }
+    .flex {
+        display: flex;
+        padding-block: .5rem;
+    }
+    .logo {
+        position: relative;
+        * {
+            max-width: 135px;
+        }
+    }
+    .fokuspaadyr {
+            max-width: 175px;
+    }
+    .hovereffekt {
+        transition: 0.2s ease-in-out;}
+    .hovereffekt:hover {
+        color: var(--color-lightgreen300);
+    }
+    .linje, .linje-s, .linje-span {
+        display: block;
+        height: 1px;
+        background-color: var(--color-light);
+    }
+    .linje-s {
+        opacity: .5;
+    }
+    .kontakt, .tider {
+        display: grid;
+        row-gap: .15rem;
+    }
+    .copyright, .linje-span, .kontakt, .tider {
+        grid-column: span 2;
+    }
+    .tider .flex {
+        justify-content: space-between;
+    }
+    .logoHover {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+    }
+    .logo:hover .logoHover,
+    .logo:focus-visible .logoHover {
+        opacity: 1;
+    }
+/* Desktop ***************************************************/
+@media (min-width: 800px) {
+    .indhold {
+        grid-template-columns: 1fr 2fr 2fr 1fr;
+        column-gap: 3rem;
+    }
+    .kontakt, .tider {
+        grid-column: span 1;
+    }
+    .copyright, .linje-span {
+        grid-column: span 4;
+        text-align: center;
+    }
+    .logo {
+        order: -1;
+        * {
+            max-width: 200px;
+        }
+    }
+    .fokuspaadyr {
+        max-width: 200px;
+    }
+}
+ </style>
