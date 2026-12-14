@@ -1,0 +1,30 @@
+:root {
+  --color-light: #faf8ec;
+  --color-dark: #24140b;
+
+  /*Mørkegrøn*/
+  --color-green950: #0b3a12;
+  --color-green900: #194e20;
+  --color-green800: #1c5f23;
+  --color-green700: #1d7827;
+  --color-green600: #21982d;
+  --color-green500: #2eb93c;
+  --color-green400: #55d362;
+  --color-green300: #8ee796;
+  --color-green200: #c0f2c4;
+  --color-green100: #defae1;
+  --color-green50: #f1fcf1;
+
+  /*Lysegrøn*/
+  --color-lightgreen300: #9afa75;
+  --color-lightgreen200: #b6fe98;
+  --color-lightgreen100: #dafec9;
+  --color-lightgreen50: #eeffe6;
+
+  /*Orange*/
+  --color-orange400: #fe9046;
+  --color-orange300: #ffb372;
+  --color-orange200: #ffd3a9;
+  --color-orange100: #ffebd4;
+  --color-orange50: #fff6ed;
+}
