@@ -1,11 +1,276 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from "../layouts/Layout.astro"
+import facade from "../assets/facade.webp"
+import Info from "../components/InfoBanner.astro"
+import truck from "../assets/ikon-truck.png"
+import hjerte from "../assets/ikon-hjerte.png"
+import fiskIkon from "../assets/ikon-fisk.png"
+import kurv from "../assets/ikon-kurv.png"
+import fisk from "../assets/fisk.webp"
+import gnavere from "../assets/gnavere.webp"
+import fugle from "../assets/fugle.webp"
+import insekter from "../assets/insekter.webp"
+import krybdyr from "../assets/krybdyr.webp"
+
+const apiurl = "https://yhsaovlngneucpmbibal.supabase.co/rest/v1/";
+const brandsTable = "brands";
+
+const key = "sb_publishable_3pfo1tnW800K51lu2iyY6g_iZr-7TPL";
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const brandsResponse = await fetch(`${apiurl}${brandsTable}?limit=6`, options);
+const brandsData = await brandsResponse.json();
+
+// console.log("brandsData", brandsData);
 ---
 
+
 <Layout title="Østerbro Dyrehandel">
-	<h1>hello?</h1>
-	<h2>its me</h2>
-	<h3>ive been wondering</h3>
-	<h4>about .. fuck i forgot</h4>
-	<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad officia odit aut maxime aperiam! Totam dolore similique ipsum qui necessitatibus alias nam, ducimus error reprehenderit ea non eum! Sed adipisci molestias consequatur nihil, sunt cumque ut, laboriosam assumenda repellendus ex veritatis soluta impedit id est commodi nesciunt dolore quidem ab odio corporis odit quae! In, quis et facere minus nihil impedit repudiandae molestias nam harum quam deleniti vel nostrum, rerum culpa provident soluta iure ex nesciunt eius aspernatur tenetur reprehenderit ipsa cum reiciendis. Doloremque sit ut, quas dolore libero porro quisquam culpa reiciendis quos nobis itaque repudiandae ex fugiat veniam?</p>
+	<section class="hero">
+		<article class="grid desktop2-3 width-placement">
+			<div class="wave-img"><Image src={facade} alt="Et foto af Østerbro Dyrehandels facade" /></div>
+			<div class="titel">
+				<h1>Østerbro Dyrehandel</h1>
+				<p>Din lokale dyrehandel på Østerbro siden 1972</p>
+			</div>
+			<p class="hero-txt paddinginline">Her får du overblik over vores fisk, dyr og produkter, samt info om udbringning og pasning. Selve handlen foregår i butikken — kig forbi, ring, eller se mere her på siden først.</p>
+			<div class="buttons">
+				<a href="/src/pages/kontakt.astro" class="cta-btn">Kontakt os</a>
+				<a href="/src/pages/dyr.astro" class="cta-btn-secondary">Se vores dyr</a>
+		</div>
+	</article>
+		<Info/>
+	</section>
+	<section class="banner">
+		<article class="grid1-1 desktop1-1-1-1 paddinginline">
+			<div class="grid">
+				<Image class="banner-ikon" src={fiskIkon} alt="Ikon af en fisk" />
+				<div>
+					<p><strong>Stort udvalg af akvariefisk</strong></p>
+					<p>Fra guppier til eksotiske arter — vi har fisk til både nybegyndere og erfarne akvarister.</p>
+				</div>
+			</div>
+			<div class="grid">
+				<Image class="banner-ikon" src={truck} alt="Ikon af en truck" />
+				<div>
+					<p><strong>Udbringning på Østerbro</strong></p>
+					<p>Vi leverer direkte til din dør på Østerbro — praktisk når du ikke selv kan komme forbi.</p>
+				</div>
+			</div>
+			<div class="grid">
+				<Image class="banner-ikon" src={hjerte} alt="Ikon af et håndtryk der ligner et hjerte" />
+				<div>
+					<p><strong>Personlig rådgivning i over 50 år</strong></p>
+					<p>Vores erfaring rækker tilbage til 1972. Vi hjælper dig med det rigtige valg til dine dyr.</p>
+				</div>
+			</div>
+			<div class="grid">
+				<Image class="banner-ikon" src={kurv} alt="Ikon af en kurv med en pote på" />
+				<div>
+					<p><strong>Foder, tilbehør og alt til dine dyr</strong></p>
+					<p>Et bredt sortiment af foder, legetøj, plejeprodukter og udstyr — samlet ét sted.</p>
+				</div>
+			</div>
+		</article>
+	</section>
+	<section>
+		<article class="grid paddinginline">
+			<h2>Dyr vi forhandler</h2>
+			<p>Al salg sker fysisk i vores butik, men her kan du klikke ind og se lidt om de dyr vi ofte har i butikken. Vores side med fisk & skaldyr bliver opdateret jævnligt, så du kan se vores aktuelle udvalg. Hvis du leder efter et specifikt dyr/art, så tøv ikke med at kontakte os, vi gør vores bedste for at efterkomme ønsker.</p>
+			<div class="grid1-1 dyreudvalg">
+				<a href="/" class="dyre-link"><Image src={gnavere} alt="Foto af et marsvin" /><p></p><p>Kaniner & Gnavere</p></a>
+				<a href="/" class="dyre-link"><Image src={fisk} alt="Foto af en blå reje" /><p>Fisk & Skaldyr</p></a>
+				<a href="/" class="dyre-link"><Image src={fugle} alt="Foto af to dværgpapegøjer" /><p></p><p>Fugle</p></a>
+				<a href="/" class="dyre-link"><Image src={insekter} alt="Foto af knæler" /><p></p><p>Insekter & Spindlere</p></a>
+				<a href="/" class="dyre-link"><Image src={krybdyr} alt="Foto af to gekkoer" /><p></p><p>Krybdyr & Amfibier</p></a>
+			</div>
+		</article>
+	</section>
+	<section>
+		<article class="desktop1-1 width-placement">
+			<div class="grid paddinginline">
+				<h2>Om butikken</h2>
+				<p>Østerbro Dyrehandel har ligget på Østerbrogade siden 1972. I mere end 50 år har vi været en fast del af kvarteret, og mange af vores kunder har handlet hos os i årtier. <br>Vi er en lokal dyrehandel, hvor du kan få en snak og et godt råd, uanset om du skal have dit første kæledyr, eller du har haft dyr hele livet. Vi avler selv undulater, hamstere og marsvin samt tre arter papegøjer, og vi har fisk, gnavere, kaniner, fugle, krybdyr, insekter og spindler.</p>
+				<p>Vi tilbyder også pasning af gnavere, kaniner og krybdyr og udbringning på Østerbro efter aftale. Savner du et dyr eller produkt, som vi ikke har i butikken, udvider vi gerne vores udvalg efter kundernes ønsker.</p>
+				<a href="/src/pages/kontakt.astro" class="cta-btn">Læs mere</a>
+			</div>
+			<div class="video">
+				<video src="/instavideo.mp4" width="100%" controls playsinline muted loop autoplay></video>
+			</div>
+		</article>
+	</section>
+	<section class="brands">
+		<a href="/src/pages/produkter.astro">
+			<article class="grid1-1 desktop-flex paddinginline">
+				{
+				brandsData.map((data) => {
+					return <img src={data.img} alt={`billede af ${data.brandname}'s logo`} />;
+				})
+				}
+			</article>
+		</a>
+	</section>
 </Layout>
+<style>
+	.buttons {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.grid {
+		display: grid;
+		gap: 1.5rem;
+	}
+	section {
+		margin-bottom: 6rem;
+	}
+	.wave-img {
+		background: rgb(0, 0, 0);
+		z-index: -1;
+	 	img {
+			max-height: 300px;
+			object-fit: cover;
+			opacity: .6;
+		}
+	}
+	.wave-img, .titel {
+		grid-row: 1/2;
+		grid-column: 1/2;
+	}
+	.titel {
+		color: var(--color-light);
+		place-self: center;
+		padding-inline: 1.5rem;
+	}
+	.paddinginline {
+		padding-inline: 1.5rem;
+	}
+	.grid1-1 {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5rem;
+	}
+	.banner-ikon {
+		max-width: 48px;
+		justify-self: center;
+	}
+	.banner {
+		text-align: center;
+		background-color: var(--color-green950);
+		color: var(--color-light);
+		padding-block: 3rem;
+	}
+	.dyreudvalg {
+		gap: 1rem;
+	}
+	.dyre-link {
+		display: grid;
+		aspect-ratio: 1/1;
+		transition: .2s ease-in-out;
+		* {
+			grid-column: 1/2;
+			grid-row: 1/2;
+			background: rgba(0, 0, 0, 0.2);
+			background-blend-mode: darken;
+			border-radius: 10px;
+		}
+		p {
+			font-size: 24px;
+			padding: 1rem;
+		}
+	}
+	.dyre-link:hover {
+		scale: 1.1;
+	}
+	.brands .grid1-1 {
+		align-items: center;
+	}
+	.video video {
+		max-height: 600px;
+		object-fit: cover;
+		object-position: center 20%;
+			}
+	/* Desktop **********************************/
+	@media (min-width: 800px) {
+		.width-placement {
+			max-width: 1264px;
+			width: 100%;
+			justify-self: center;
+		}
+	section {
+		margin-bottom: 8rem;
+	}
+		.paddinginline {
+			padding-inline: 2rem;
+			max-width: 1264px;
+			width: 100%;
+			justify-self: center;
+		}
+		.desktop1-1 {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			max-height: 600px;
+			.grid {
+				height: min-content;
+				align-self: center;
+			}
+		}
+		.desktop1-1-1-1 {
+			grid-template-columns: repeat(4, 1fr);
+			padding-block: 3rem;
+		}
+		.desktop2-3 {
+			display: grid;
+			grid-template-columns: 2fr 3fr;
+			grid-template-rows: auto min-content min-content min-content auto;
+			column-gap: 0;
+			row-gap: 1.5rem;
+		}
+		.desktop-flex {
+			display: flex;
+			* {
+				min-width: 0;
+			}
+		}
+		.titel, .hero-txt, .buttons {
+		}
+		.titel {
+			color: var(--color-dark);
+			grid-row: 2/3;
+			text-align: left;
+			padding: 0 0 0 2rem;
+		}
+		.hero-txt {
+			grid-row: 3/4;
+			padding: 0 0 0 2rem;
+		}
+		.buttons {
+			grid-row: 4/5;
+		}
+		.wave-img {
+			grid-column: 2 / 3;
+			grid-row: 1 / 6;
+			mask-image: url("../assets/wave.webp");
+			mask-size: contain;
+			mask-repeat: no-repeat;
+			img {
+				max-height: 800px;
+				opacity: 1;
+			}
+		}
+		.dyreudvalg {
+			grid-template-columns: repeat(5, 1fr);
+		}
+		.video {
+			order: -1;
+			mask-image: url("../assets/wave-reversed.webp");
+			mask-size: cover;
+			mask-repeat: no-repeat;
+			mask-position: right;
+		}
+	}
+</style>
