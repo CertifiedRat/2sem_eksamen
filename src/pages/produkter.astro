@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import Layout from "../layouts/Layout.astro"
+
+
+const apiurl = "https://yhsaovlngneucpmbibal.supabase.co/rest/v1/";
+const brandsTable = "brands";
+
+const key = "sb_publishable_3pfo1tnW800K51lu2iyY6g_iZr-7TPL";
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const brandsResponse = await fetch(apiurl + brandsTable, options);
+const brandsData = await brandsResponse.json();
+console.log("brandsData", brandsData);
+---
+
+<Layout title="Produkter | Østerbro Dyrehandel">
+<section>
+	<article class="desktop2-3">
+        <div class="grid">
+			<h1>Produkter</h1>
+            <!-- Denne paragraf er genereret af AI (gemini) -->
+			<p>Selvom du ikke kan handle direkte her på siden, står vi altid klar til at hjælpe dig i butikken, 
+                hvor vi har et bredt sortiment af foder, udstyr og tilbehør til dyr. Finder du ikke præcis det, du søger, 
+                bestiller vi det naturligvis gerne hjem til dig. Se et udpluk af de brands, vi forhandler, lige herunder.</p>
+			<a href="/kontakt" class="cta-btn">Kontakt os</a>
+		</div>
+			<div class="video">
+				<video src="/udstyrvideo.mp4" width="100%" controls playsinline muted loop autoplay></video>
+			</div>
+	</article>
+</section>
+<section>
+    <article class="brand-article">
+        <h2>Brands</h2>
+        <div class="brands">
+                {
+                brandsData.map((data) => {
+                    return <img src={data.img} alt={`billede af ${data.brandname}'s logo`} />;
+                })
+                }
+        </div>
+    </article> 
+</section>
+</Layout>
+
+<style>
+    section {
+        max-width: 1264px;
+        width: 100%;
+        justify-self: center;
+    }
+    .grid {
+        display: grid;
+        gap: 1.5rem;
+        padding: 0 1.5rem;
+    }
+    article {
+        display: grid;
+        gap: 2rem;
+        margin-block: 3rem 2rem;
+    }
+    p {
+        max-width: 60ch;
+    }
+    .brand-article {
+        gap: 0;
+        padding-inline: 1.5rem;
+    }
+    .brands {
+        display: grid;
+        grid-template-columns:  repeat(auto-fill, minmax(140px, 1fr)); 
+        gap: 1rem;
+        align-content: center;
+        * {
+            aspect-ratio: 1/1;
+            object-fit: contain;
+        }
+    }
+    .video video {
+		object-fit: cover;
+        height: 100%;
+        aspect-ratio: 4/3;
+    }
+
+
+    @media (min-width: 800px) {
+        section {
+            margin-bottom: 8rem;
+        }
+    .grid {
+        padding-inline:  2rem;
+    }
+    article {
+        margin-block: 0;
+    }
+    .desktop2-3 {
+        grid-template-columns: 2fr 3fr;
+        .grid {
+            align-self: center;
+        }
+    }
+    .video {
+		mask-image: url("../assets/wave.webp");
+		mask-size: cover;
+		mask-repeat: no-repeat;
+    }
+    .brand-article {
+        padding-inline: 2rem;
+    }
+    .brands {
+		grid-template-columns:  repeat(5, 1fr); 
+        gap: 1rem;
+        }
+}
+</style>

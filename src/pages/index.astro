@@ -40,8 +40,8 @@ const brandsData = await brandsResponse.json();
 			</div>
 			<p class="hero-txt paddinginline">Her får du overblik over vores fisk, dyr og produkter, samt info om udbringning og pasning. Selve handlen foregår i butikken — kig forbi, ring, eller se mere her på siden først.</p>
 			<div class="buttons">
-				<a href="/src/pages/kontakt.astro" class="cta-btn">Kontakt os</a>
-				<a href="/src/pages/dyr.astro" class="cta-btn-secondary">Se vores dyr</a>
+				<a href="/kontakt" class="cta-btn">Kontakt os</a>
+				<a href="/dyr" class="cta-btn-secondary">Se vores dyr</a>
 		</div>
 	</article>
 		<Info/>
@@ -97,7 +97,7 @@ const brandsData = await brandsResponse.json();
 				<h2>Om butikken</h2>
 				<p>Østerbro Dyrehandel har ligget på Østerbrogade siden 1972. I mere end 50 år har vi været en fast del af kvarteret, og mange af vores kunder har handlet hos os i årtier. <br>Vi er en lokal dyrehandel, hvor du kan få en snak og et godt råd, uanset om du skal have dit første kæledyr, eller du har haft dyr hele livet. Vi avler selv undulater, hamstere og marsvin samt tre arter papegøjer, og vi har fisk, gnavere, kaniner, fugle, krybdyr, insekter og spindler.</p>
 				<p>Vi tilbyder også pasning af gnavere, kaniner og krybdyr og udbringning på Østerbro efter aftale. Savner du et dyr eller produkt, som vi ikke har i butikken, udvider vi gerne vores udvalg efter kundernes ønsker.</p>
-				<a href="/src/pages/kontakt.astro" class="cta-btn">Læs mere</a>
+				<a href="/kontakt" class="cta-btn">Læs mere</a>
 			</div>
 			<div class="video">
 				<video src="/instavideo.mp4" width="100%" controls playsinline muted loop autoplay></video>
@@ -105,7 +105,7 @@ const brandsData = await brandsResponse.json();
 		</article>
 	</section>
 	<section class="brands">
-		<a href="/src/pages/produkter.astro">
+		<a href="/produkter">
 			<article class="grid1-1 desktop-flex paddinginline">
 				{
 				brandsData.map((data) => {
@@ -179,6 +179,7 @@ const brandsData = await brandsResponse.json();
 			border-radius: 10px;
 		}
 		p {
+      		font-family: "Shantell Sans";
 			font-size: 24px;
 			padding: 1rem;
 		}
