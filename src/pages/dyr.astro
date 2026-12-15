@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Layout from "../layouts/Layout.astro"
+import fisk from "../assets/fisk.webp"
+import gnavere from "../assets/gnavere.webp"
+import fugle from "../assets/fugle.webp"
+import insekter from "../assets/insekter.webp"
+import krybdyr from "../assets/krybdyr.webp"
+---
+
+
+<Layout title="Vores dyr | Østerbro Dyrehandel">
+	<section>
+		<article>
+			<h2>Vores dyr</h2>
+			<p>Al salg sker fysisk i vores butik, men her kan du klikke ind og se lidt om de dyr vi ofte har i butikken. Vores side med fisk & skaldyr bliver opdateret jævnligt, så du kan se vores aktuelle udvalg. Hvis du leder efter et specifikt dyr/art, så tøv ikke med at kontakte os, vi gør vores bedste for at efterkomme ønsker.</p>
+			<div class="grid1-1-1">
+				<a href="/" class="dyre-link"><Image src={gnavere} alt="Foto af et marsvin" /><p></p><p>Kaniner & Gnavere</p></a>
+				<a href="/" class="dyre-link"><Image src={fisk} alt="Foto af en blå reje" /><p>Fisk & Skaldyr</p></a>
+				<a href="/" class="dyre-link"><Image src={fugle} alt="Foto af to dværgpapegøjer" /><p></p><p>Fugle</p></a>
+				<a href="/" class="dyre-link"><Image src={insekter} alt="Foto af knæler" /><p></p><p>Insekter & Spindlere</p></a>
+				<a href="/" class="dyre-link"><Image src={krybdyr} alt="Foto af to gekkoer" /><p></p><p>Krybdyr & Amfibier</p></a>
+			</div>
+		</article>
+	</section>
+</Layout>
+
+<style>
+    article {
+        display: grid;
+        gap: 1.5rem;
+        padding: 4rem 1.5rem 6rem;
+        p:first-of-type {
+            max-width: 60ch;
+        }
+    }
+    .grid1-1-1 {
+        display: grid;
+		grid-template-columns:  repeat(auto-fill, minmax(145px, 1fr)); 
+        gap: 1rem;
+    }
+.dyre-link {
+	display: grid;
+	aspect-ratio: 1/1;
+	transition: .2s ease-in-out;
+	* {
+		grid-column: 1/2;
+		grid-row: 1/2;
+		background: rgba(0, 0, 0, 0.2);
+		background-blend-mode: darken;
+		border-radius: 10px;
+	}
+	p {
+        font-family: "Shantell Sans";
+		font-size: clamp(1.375rem, 0.8144rem + 2.4242vw, 1.875rem);
+		padding: 20% 1rem 1rem;
+	}
+}
+.dyre-link:hover {
+    scale: 1.07;
+}
+@media (min-width: 522px) {
+    article {
+        padding-inline: 2rem;
+        max-width: 1264px;
+        width: 100%;
+        justify-self: center;
+    }
+    .grid1-1-1 {
+		grid-template-columns:  repeat(auto-fill, minmax(200px, 1fr)); 
+        gap: 1rem;
+        text-align: center;
+        }
+}
+</style>
