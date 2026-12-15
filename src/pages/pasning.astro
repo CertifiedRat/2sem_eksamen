@@ -1,9 +1,122 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from "../layouts/Layout.astro"
+import spg1 from "../assets/gekkoer.png"
+import spg2 from "../assets/kaniner.png"
+import spg3 from "../assets/snek.png"
+import spg4 from "../assets/marsvin.png"
 ---
 
 
 <Layout title="Pasning af gnavere & krybdyr | Østerbro Dyrehandel">
-
+	<section>
+		<article class="desktop1-1">
+			<div class="grid">
+				<h2>Pasning af gnavere & krybdyr</h2>
+            <!-- Denne paragraf er genereret af AI (gemini) --><p>Skal du på ferie eller weekendtur? Hos os passer vi trygt og kærligt på dine gnavere og krybdyr, mens du er væk, så de er i kyndige hænder. Her på siden finder du et overblik over vores priser samt dimensionerne på de bure og terrarier, vi har til rådighed.</p>
+			<!-- Denne paragraf er genereret af AI (gemini) --><p>Har du spørgsmål eller særlige ønsker til pasningen, er du altid meget velkommen til at ringe, skrive til os eller kigge forbi butikken til en uforpligtende snak.</p>
+                <a href="/kontakt" class="cta-btn">Læs mere</a>
+			</div>
+			<div class="video">
+				<video src="/pasning.mp4" width="100%" controls playsinline muted loop autoplay aria-label="Video der panorerer til højre og viser gnaver og krybdyr lokalet hos Østerbro Dyrehandel. Det er et aflangt lokale med en masse gnaver og fugle bure stablet på venstre side, terrarier for enden og kanin og marsvine bure til højre."></video>
+			</div>
+		</article>
+	</section>
+    <section>
+        <h2 class="dimensioner">Bur dimensioner</h2>
+        <article class="grid1-1-1-1">
+            <p><strong>Bur</strong></p>
+            <p><strong>Mål (l x d x h)</strong></p>
+            <p><strong>Dyr</strong></p>
+            <p><strong>Pris</strong></p>
+            <span class="linje"></span>
+            <p>Standard</p>
+            <p>80 x 50 x 50 cm</p>
+            <p>Gnavere, kaniner, krybdyr</p>
+            <p>Fra ___kr pr. dag</p>
+            <span class="linje"></span>
+            <p>Stort bur</p>
+            <p>100 x 50 x 50 cm</p>
+            <p>Gnavere, kaniner, krybdyr</p>
+            <p>Fra ___kr pr. dag</p>
+            <span class="linje"></span>
+            <p>Eget bur</p>
+            <p>Maks. 80 x 45 x 35 cm</p>
+            <p>Hamstere</p>
+            <p>Fra ___kr pr. dag</p>
+        </article>
+    </section>
+    <section>
+        <h2>Ofte stillede spørgsmål</h2>
+        <details>
+            <summary>Hvor længe kan I passe mit dyr?</summary>
+            <div class="grid">
+                <!-- Denne paragraf er genereret af AI (gemini) -->
+                <p>Vi tilbyder pasning i både kortere og længere perioder, lige fra en forlænget weekend til flere ugers sommerferie. Da vi har et begrænset antal bure og terrarier til rådighed, anbefaler vi dog altid, at du booker plads i god tid, især op til ferier og helligdage.</p>
+            <Image src={spg1} alt="Foto af 3 gekkoer" />
+            </div>
+        </details>
+        <details>
+            <summary>Skal jeg selv have foder med?</summary>
+            <div class="grid">
+                <!-- Denne paragraf er genereret af AI (gemini) -->
+                <p>Vi sørger naturligvis for friskt vand, hø og bundstrøelse under hele opholdet. For at undgå maveproblemer og sikre, at dit dyr får præcis det, det er vant til, beder vi dig dog om selv at medbringe dit eget tørfoder, eventuelle foderdyr eller specialkost til hele perioden.</p>
+                <Image src={spg2} alt="Foto af dværgvædder kaniner" />
+            </div>
+        </details>
+        <details>
+            <summary>Vil I sende billeder/opdateringer?</summary>
+            <div class="grid">
+                <!-- Denne paragraf er genereret af AI (gemini) -->
+                <p>Ja, meget gerne! Vi ved, hvor meget man kan savne sine kæledyr, når man er væk hjemmefra. Hvis du ønsker det, sender vi gerne en lille besked og et par billeder undervejs, så du med ro i maven kan se, at dit dyr har det godt.</p>
+            <Image src={spg3} alt="Foto af en konge python" />
+            </div>
+        </details>
+        <details>
+            <summary>Hvad sker der, hvis mit dyr bliver sygt?</summary>
+            <div class="grid">
+                <!-- Denne paragraf er genereret af AI (gemini) -->
+                <p>Dit dyrs trivsel og sundhed er vores højeste prioritet. Skulle dit dyr mod forventning vise tegn på sygdom, kontakter vi dig med det samme. Hvis vi vurderer, at det kræver akut behandling, og vi ikke kan få fat i dig, tager vi dit dyr med til en dyrlæge. Eventuelle dyrlægeregninger afregnes efterfølgende med dig som ejer.</p>
+            <Image src={spg4} alt="Foto af et marsvin" />
+            </div>
+        </details>
+    </section>
 </Layout>
+
+<style>
+    section {
+        margin-bottom: 6rem;
+    }
+    .grid {
+        display: grid;
+        gap: 1.5rem;
+        padding-inline: 1.5rem;
+    }
+.desktop1-1 {
+    display: grid;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+.dimensioner {
+    max-width: 1200px;
+    width: 100%;
+    justify-self: center;
+    padding-bottom: 1rem;
+}
+.grid1-1-1-1 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(auto, 280px));
+    background-color: var(--color-green950);
+    color: var(--color-light);
+    padding: 4rem 1.5rem;
+    gap: 1.5rem;
+    justify-content: center;
+}
+.linje {
+    display: block;
+    height: 1px;
+    background-color: var(--color-light);
+    grid-column: span 4;
+    opacity: .6;
+}
+</style>
