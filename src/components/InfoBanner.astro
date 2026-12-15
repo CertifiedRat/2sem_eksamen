@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import tlf from '../assets/ikon-tlf.png'; 
+import ur from '../assets/ikon-ur.png'; 
+import mail from '../assets/ikon-mail.png'; 
+import lokation from '../assets/ikon-lokation.png'; 
+---
+<!-- <Image src={} alt="" /> -->
+ <article>
+    <div class="grid">
+        <p class="title"><strong>Kontakt</strong></p>
+        <div class="flex">
+            <Image class="ikoner" src={tlf} alt="Telefon ikon" /><a class="hovereffekt" href="tel:+45 35383727">35 38 37 27</a>
+        </div>           
+        <div class="flex">
+            <Image class="ikoner" src={mail} alt="Mail ikon" /><a class="hovereffekt" href="mailto:oesterbrodyrehandel@gmail.com">oesterbrodyrehandel@gmail.com</a>
+        </div>
+    </div>
+    <div class="grid">
+        <p class="title"><strong>Åbningstider</strong></p>
+            
+                <div class="flex"><Image class="ikoner" src={ur} alt="Ur ikon" /><div class="spacebetween"><p>Man - fre</p><p>10:00 - 18:00</p></div></div>
+                <div class="flex"><Image class="ikoner hidden" src={ur} alt="Ur ikon" /><div class="spacebetween"><p>Lørdag</p><p>10:00 - 15:00</p></div></div>
+                <div class="flex"><Image class="ikoner hidden" src={ur} alt="Ur ikon" /><div class="spacebetween"><p>Søndag</p><p><strong>Lukket</strong></p></div></div>
+    </div>
+    <div class="grid">
+        <p class="title"><strong>Adresse</strong></p>
+        <div class="flex">
+            <Image class="ikoner lokation" src={lokation} alt="Lokation ikon" />
+            <a class="hovereffekt" href="https://maps.app.goo.gl/c2tLpdJtC4cVHA2S8" target="_blank">Østerbrogade 33, 2100 København Ø</a></div>
+    </div>
+ </article>
+
+ <style>
+    article {
+        display: grid;
+        gap: 1.5rem;
+        padding: 4.5rem 1.5rem 0;
+    }
+    .ikoner {
+        max-width: 24px;
+        max-height: 24px;
+        margin-right: 4px;
+    }
+    .ikoner.lokation {
+        max-width: 28px;
+        max-height: 28px;
+        margin: 0;
+    }
+    .hidden {
+        visibility: hidden;
+    }
+    .title {
+        padding-left: 2.75rem;
+    }
+    .flex {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+    .spacebetween {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 285px;
+    }
+    .hovereffekt {
+        color: var(--color-dark);
+        transition: 0.2s ease-in-out;}
+    .hovereffekt:hover {
+        color: var(--color-green700);
+        font-weight: 600;
+    }
+    .grid {
+        display: grid;
+        width: 100%;
+        height: min-content;
+    }
+    @media (min-width: 800px) {
+        article {
+            grid-template-columns: 1fr 1fr 1fr;
+            font-size: 18px;
+            max-width: 1264px;
+            width: 100%;
+            justify-self: center;
+            padding-inline: 2rem;
+        }
+        .ikoner {
+            max-width: 28px;
+            max-height: 28px;
+        }
+        .ikoner.lokation {
+            max-width: 32px;
+            max-height: 32px;
+        }
+    .title {
+        padding-left: 3rem;
+    }
+    }
+ </style>

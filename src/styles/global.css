@@ -70,6 +70,7 @@ h1 {
   font-weight: 500;
   font-size: 40px;
   text-transform: uppercase;
+  font-variation-settings: "INFM" 100;
 }
 h2 {
   font-family: "Alan Sans";
@@ -107,6 +108,34 @@ a {
   font-size: 16px;
   color: var(--color-light);
   text-decoration: none;
+}
+/* Buttons ****************************************/
+.cta-btn-secondary,
+.cta-btn {
+  display: block;
+  height: 44px;
+  width: fit-content;
+  padding-inline: 1.5rem;
+  align-content: center;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  color: var(--color-light);
+  font-weight: 600;
+  background-color: var(--color-orange400);
+  transition: 0.3s ease-in-out;
+  justify-self: center;
+}
+.cta-btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-dark);
+  color: var(--color-dark);
+}
+.cta-btn-secondary:hover,
+.cta-btn:hover {
+  padding-inline: 2rem;
+  background-color: var(--color-lightgreen300);
+  color: var(--color-dark);
+  border: 2px solid transparent;
 }
 /* Desktop ****************************************/
 h1 {
