@@ -105,11 +105,15 @@ import fokuspaadyr from "../assets/fokuspaadyr.webp"
         padding: 0;
     }
     .hero-img img {
-        max-height: 300px;
         object-fit: cover;
-        object-position: bottom;
+        height: 100%;
     }
     /* Form */
+    article.kontaktformular {
+        max-width: 500px;
+        width: 100%;
+        justify-self: center;
+    }
     form {
         font-family: "Alan Sans";
     }
@@ -179,6 +183,44 @@ import fokuspaadyr from "../assets/fokuspaadyr.webp"
     #formResponse {
         font-weight: 700;
         padding-bottom: .5rem;
+    }
+
+    /* Desktop ***************************************/
+    @media (min-width: 800px) {
+        .desktop1-1 {
+            grid-template-columns: 1fr 1fr;
+            max-width: 1264px;
+            width: 100%;
+            justify-self: center;
+            margin: 0;
+            article {
+                padding-inline: 2rem;
+                height: fit-content;
+                gap: 1rem;  
+            }
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            max-width: 1264px;
+            width: 100%;
+            justify-self: center;
+            .hero-img {
+                order: 1;
+                mask-image: url("../assets/wave-long.png");
+                mask-repeat: no-repeat;
+                mask-size: cover;
+            }
+            .grid {
+                padding: 3rem 2rem;
+            }
+        }
+        .kontaktformular, .wave-img, .om {
+            grid-row: span 2;
+        }
+        article.wave-img {
+            padding: 0;
+        }
     }
 </style>
 
