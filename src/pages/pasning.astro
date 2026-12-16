@@ -15,7 +15,7 @@ import spg4 from "../assets/marsvin.png"
 				<h2>Pasning af gnavere & krybdyr</h2>
             <!-- Denne paragraf er genereret af AI (gemini) --><p>Skal du på ferie eller weekendtur? Hos os passer vi trygt og kærligt på dine gnavere og krybdyr, mens du er væk, så de er i kyndige hænder. Her på siden finder du et overblik over vores priser samt dimensionerne på de bure og terrarier, vi har til rådighed.</p>
 			<!-- Denne paragraf er genereret af AI (gemini) --><p>Har du spørgsmål eller særlige ønsker til pasningen, er du altid meget velkommen til at ringe, skrive til os eller kigge forbi butikken til en uforpligtende snak.</p>
-                <a href="/kontakt" class="cta-btn">Læs mere</a>
+                <a href="/kontakt" class="cta-btn">Kontakt os</a>
 			</div>
 			<div class="video">
 				<video src="/pasning.mp4" width="100%" controls playsinline muted loop autoplay aria-label="Video der panorerer til højre og viser gnaver og krybdyr lokalet hos Østerbro Dyrehandel. Det er et aflangt lokale med en masse gnaver og fugle bure stablet på venstre side, terrarier for enden og kanin og marsvine bure til højre."></video>
@@ -47,39 +47,43 @@ import spg4 from "../assets/marsvin.png"
         </article>
     </section>
     <section>
-        <h2>Ofte stillede spørgsmål</h2>
-        <details>
-            <summary>Hvor længe kan I passe mit dyr?</summary>
-            <div class="grid">
-                <!-- Denne paragraf er genereret af AI (gemini) -->
-                <p>Vi tilbyder pasning i både kortere og længere perioder, lige fra en forlænget weekend til flere ugers sommerferie. Da vi har et begrænset antal bure og terrarier til rådighed, anbefaler vi dog altid, at du booker plads i god tid, især op til ferier og helligdage.</p>
-            <Image src={spg1} alt="Foto af 3 gekkoer" />
-            </div>
-        </details>
-        <details>
-            <summary>Skal jeg selv have foder med?</summary>
-            <div class="grid">
-                <!-- Denne paragraf er genereret af AI (gemini) -->
-                <p>Vi sørger naturligvis for friskt vand, hø og bundstrøelse under hele opholdet. For at undgå maveproblemer og sikre, at dit dyr får præcis det, det er vant til, beder vi dig dog om selv at medbringe dit eget tørfoder, eventuelle foderdyr eller specialkost til hele perioden.</p>
-                <Image src={spg2} alt="Foto af dværgvædder kaniner" />
-            </div>
-        </details>
-        <details>
-            <summary>Vil I sende billeder/opdateringer?</summary>
-            <div class="grid">
-                <!-- Denne paragraf er genereret af AI (gemini) -->
-                <p>Ja, meget gerne! Vi ved, hvor meget man kan savne sine kæledyr, når man er væk hjemmefra. Hvis du ønsker det, sender vi gerne en lille besked og et par billeder undervejs, så du med ro i maven kan se, at dit dyr har det godt.</p>
-            <Image src={spg3} alt="Foto af en konge python" />
-            </div>
-        </details>
-        <details>
-            <summary>Hvad sker der, hvis mit dyr bliver sygt?</summary>
-            <div class="grid">
-                <!-- Denne paragraf er genereret af AI (gemini) -->
-                <p>Dit dyrs trivsel og sundhed er vores højeste prioritet. Skulle dit dyr mod forventning vise tegn på sygdom, kontakter vi dig med det samme. Hvis vi vurderer, at det kræver akut behandling, og vi ikke kan få fat i dig, tager vi dit dyr med til en dyrlæge. Eventuelle dyrlægeregninger afregnes efterfølgende med dig som ejer.</p>
-            <Image src={spg4} alt="Foto af et marsvin" />
-            </div>
-        </details>
+        <article class="accordions">
+            <h2>Ofte stillede spørgsmål</h2>
+            <details>
+                <summary><span class="material-symbols-outlined">keyboard_arrow_down</span> <p>Hvor længe kan I passe mit dyr?</p></summary>
+                <div class="grid">
+                    <!-- Denne paragraf er genereret af AI (gemini) -->
+                    <p>Vi tilbyder pasning i både kortere og længere perioder, lige fra en forlænget weekend til flere ugers sommerferie. Da vi har et begrænset antal bure og terrarier til rådighed, anbefaler vi dog altid, at du booker plads i god tid, især op til ferier og helligdage.</p>
+                <Image src={spg1} alt="Foto af 3 gekkoer" />
+                </div>
+            </details>
+            <details>   
+                <summary><span class="material-symbols-outlined">keyboard_arrow_down</span> <p>Skal jeg selv have foder med?</p></summary>
+                <div class="grid">
+                    <!-- Denne paragraf er genereret af AI (gemini) -->
+                    <p>Vi sørger naturligvis for friskt vand, hø og bundstrøelse under hele opholdet. For at undgå maveproblemer og sikre, at dit dyr får præcis det, det er vant til, beder vi dig dog om selv at medbringe dit eget tørfoder, eventuelle foderdyr eller specialkost til hele perioden.</p>
+                    <Image src={spg2} alt="Foto af dværgvædder kaniner" />
+                </div>
+            </details>
+            <details>
+                <summary><span class="material-symbols-outlined">keyboard_arrow_down</span> <p>Vil I sende billeder/opdateringer?</p></summary>
+                <div class="grid">
+                    <!-- Denne paragraf er genereret af AI (gemini) -->
+                    <p>Ja, meget gerne! Vi ved, hvor meget man kan savne sine kæledyr, når man er væk hjemmefra. Hvis du ønsker det, sender vi gerne en lille besked og et par billeder undervejs, så du med ro i maven kan se, at dit dyr har det godt.</p>
+                <Image src={spg3} alt="Foto af en konge python" />
+                </div>
+            </details>
+            <details>
+                <summary><span class="material-symbols-outlined">keyboard_arrow_down</span> <p>Hvad sker der, hvis mit dyr bliver syg</p></summary>
+                <div class="grid">
+                    <!-- Denne paragraf er genereret af AI (gemini) -->
+                    <p>Dit dyrs trivsel og sundhed er vores højeste prioritet. Skulle dit dyr mod forventning vise tegn på sygdom, kontakter vi dig med det samme. Hvis vi vurderer, at det kræver akut behandling, og vi ikke kan få fat i dig, tager vi dit dyr med til en dyrlæge. Eventuelle dyrlægeregninger afregnes efterfølgende med dig som ejer.</p>
+                <Image src={spg4} alt="Foto af et marsvin" />
+                </div>
+            </details>
+        </article>
+
+        
     </section>
 </Layout>
 
@@ -97,11 +101,15 @@ import spg4 from "../assets/marsvin.png"
     gap: 2rem;
     margin-top: 3rem;
 }
+.video video {
+    object-fit: cover;
+    aspect-ratio: 4/3;
+}
 .dimensioner {
     max-width: 1200px;
     width: 100%;
     justify-self: center;
-    padding-bottom: 1rem;
+    padding: 0 0 1rem 1.5rem;
 }
 .grid1-1-1-1 {
     display: grid;
@@ -118,5 +126,122 @@ import spg4 from "../assets/marsvin.png"
     background-color: var(--color-light);
     grid-column: span 4;
     opacity: .6;
+}
+/* accordion */
+.accordions {
+    padding-inline: 1.5rem;
+    h2 {
+        padding-bottom: 1.5rem;
+    }
+    max-width: 1264px;
+    width: 100%;
+    justify-self: center;
+}
+summary {
+    list-style: none;
+    display: flex;
+    cursor: pointer;
+    padding-inline: 1.5rem;
+    gap: .5rem;
+    height: 48px;
+    align-items: center;
+    border-radius: 50px;
+    transition: background .2s ease-in-out;
+        p {
+            font-size: 18px;
+        }
+    span {    
+        color: var(--color-orange400);
+        transition: .4s ease;
+    }
+}
+summary::-webkit-details-marker,
+summary::marker {
+  display: none;
+  content: "";
+}
+details {
+    border: 2px solid var(--color-dark);
+    border-radius: 50px;
+    margin-bottom: 2px;
+    .grid {
+        padding-block: 1rem 2rem;
+        img {
+            border-radius: 10px;
+        }
+    }
+}
+details[open] {
+    border-radius: 29px;
+}
+details[open] summary {
+    background-color: var(--color-green700);
+    color: var(--color-light);
+    border-top-left-radius: 27px;
+    border-top-right-radius: 27px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    span {
+        rotate: 180deg;
+        color: var(--color-lightgreen300);
+    }
+}
+details[open] summary:hover, summary:hover{
+    background-color: var(--color-green600);
+}
+details::details-content {
+  height: 100%;
+  opacity: 0;
+  transition: height 600ms ease-in-out, opacity 800ms ease-in;
+}
+details[open]::details-content {
+    height: auto;
+    opacity: 1;
+}
+@media (min-width: 600px) {
+    details .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        justify-items: center;
+        img {
+            max-width: 400px;
+        }
+        p {
+            padding-left: 3rem;
+        }
+    }
+    summary p {
+        font-size: 20px;
+        font-weight: 500;
+    }
+}
+/* Desktop ***************************************************/
+@media (min-width: 800px) {
+    .grid1-1-1-1 {
+        padding: 6rem 3rem;
+        gap: 2rem;
+    }
+    .dimensioner {
+        padding-left: 2rem;
+    }
+    .desktop1-1 {
+        grid-template-columns: 2fr 3fr;
+        gap: 3rem;
+        padding: 0 0 0 2rem;
+        margin: 0;
+        max-width: 1264px;
+        width: 100%;
+        justify-self: center;
+        .grid {
+            align-self: center;
+            padding: 0;
+        }
+    }
+    .video {
+        mask-image: url("../assets/wave.webp");
+		mask-size: contain;
+		mask-repeat: no-repeat;
+    }
 }
 </style>
