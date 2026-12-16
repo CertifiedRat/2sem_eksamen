@@ -91,6 +91,7 @@ p {
   font-family: "Alan Sans";
   font-weight: 400;
   font-size: 16px;
+  max-width: 65ch;
 }
 p.atten {
   font-family: "Alan Sans";
@@ -138,15 +139,17 @@ a {
   border: 2px solid transparent;
 }
 /* Desktop ****************************************/
-h1 {
-  font-size: 44px;
-}
-h2 {
-  font-size: 36px;
-}
-h3 {
-  font-size: 42px;
-}
-h4 {
-  font-size: 24px;
+@media (min-width: 800px) {
+  h1 {
+    font-size: 44px;
+  }
+  h2 {
+    font-size: 36px;
+  }
+  h3 {
+    font-size: 32px;
+  }
+  h4 {
+    font-size: 24px;
+  }
 }
