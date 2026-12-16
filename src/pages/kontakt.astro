@@ -1,9 +1,262 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from "../layouts/Layout.astro"
+import frontDesk from "../assets/frontdisk.webp"
+import InfoBanner from '../components/InfoBanner.astro';
+import fokuspaadyr from "../assets/fokuspaadyr.webp"
 ---
 
 
 <Layout title="Kontakt | Østerbro Dyrehandel">
+	<section>
+		<article class="hero">
+			<div class="hero-img">
+                <Image src={frontDesk} alt="Foto af front disken i butikken" />
+		    </div>
+			<div class="grid">
+				<h1>Kontakt os</h1>
+                <p>Vi er åbne for at udvide vores varekatalog i forhold til kundernes behov. Har I et dyr eller produkt, I ønsker, men som vi ikke har i butikken, så kom ned og få en snak med os, eller giv os et kald.</p>
+                <p>Du kan læse om udbringning af varer og om butikken længere nede på siden.</p>
+            </div>
+		</article>
+        <InfoBanner/>
+	</section>
+    <section class="desktop1-1">
+        <article class="udbringning">
+            <h2>Udbringning</h2>
+            <p>Kan du ikke selv komme forbi, kan vi bringe foder, tilbehør og andre varer ud til dig. Udbringning sker kun efter aftale, så kom forbi butikken eller ring til os, og vi finder ud af det sammen.</p>
+            <p><strong>Vi kører ud på Østerbro én gang om ugen </strong>(på grund af parkering) efter aftale i butikken.</p>
+        </article>
 
+        <article class="kontaktformular">
+            <h2>Send os en besked</h2>
+            <!-- Sat op så den kan bruge netlify's form funktion, men ved ikke om jeg når det -->
+          <form id="contactForm" method="POST" data-netlify="true">
+            <input type="text" name="_honey" style="display: none" />
+
+            <div class="form-input">
+              <label for="name">Navn <span>*</span></label>
+              <input type="text" id="name" name="name" placeholder="Dit navn" required />
+              <p class="error-message">Skriv venligst dit navn</p>
+            </div>
+
+            <div class="form-input">
+              <label for="email">E-mail <span>*</span></label>
+              <input type="email" id="email" name="email" placeholder="eksempel@mail.com" required />
+              <p class="error-message">Skriv venligst din email</p>
+            </div>
+
+            <div class="form-input">
+              <label for="subject">Emne <span>*</span></label>
+              <input type="text" id="subject" name="_subject" placeholder="Dit emne" required />
+              <p class="error-message">Tilføj venligst et emne</p>
+            </div>
+
+            <div class="form-input message-box">
+              <label for="message">Besked <span>*</span></label>
+              <textarea id="message" name="message" placeholder="Skriv din besked her.." required></textarea>
+              <p class="error-message b1">Skriv venligst din besked her</p>
+            </div>
+            
+            <div id="formResponse" style="display: none"></div>
+
+            <button type="submit" class="cta-btn">Send Besked</button>
+          </form>
+
+        </article>
+
+        <article class="om">
+            <h2>Om butikken</h2>
+            <p>Østerbro Dyrehandel har ligget på Østerbrogade siden 1972. I mere end 50 år har vi været en fast del af kvarteret, og mange af vores kunder har handlet hos os i årtier.</p>
+            <p>Vi er en lokal dyrehandel, hvor du kan få en snak og et godt råd, uanset om du skal have dit første kæledyr, eller du har haft dyr hele livet. Vi avler selv undulater, hamstere og marsvin samt tre arter papegøjer, og vi har fisk, gnavere, kaniner, fugle, krybdyr, insekter og spindler.</p>
+            <p>Vi tilbyder også pasning af gnavere, kaniner og krybdyr og udbringning på Østerbro efter aftale. Savner du et dyr eller produkt, som vi ikke har i butikken, udvider vi gerne vores udvalg efter kundernes ønsker.</p>
+            <p>Generationer af Østerbro-familier har fundet deres første kæledyr hos os. Vi er stolte af vores mange loyale stamkunder gennem årtier — og glæder os til at hjælpe endnu flere Østerbro-borgere med deres dyr i mange år frem.</p>
+            <br>
+            <h3>Egen avl</h3>
+            <p>Vi avler selv undulater, hamstere og marsvin, samt 3 arter papegøjer, som vi har avlspar på: Rustkappet Caique, Sortkappet Caique og Meyers papegøje.</p>
+        </article>
+
+        <article class="wave-img">
+            <Image src={fokuspaadyr} alt="Foto af et mærkat sat op på en dør i butikken hvor der står: Medlem af Fokus på Dyr" />
+        </article>
+    </section>
 </Layout>
+
+
+<style>
+    section {
+        margin-bottom: 6rem;
+    }
+    .grid {
+        display: grid;
+        gap: 1.5rem;
+        padding: 3rem 1.5rem 0;
+    }
+    .desktop1-1 {
+        display: grid;
+        gap: 4rem;
+        article {
+            display: grid;
+            gap: 1.5rem;
+            padding-inline: 1.5rem;
+        }
+    }
+    article.wave-img {
+        padding: 0;
+    }
+    .hero-img img {
+        object-fit: cover;
+        height: 100%;
+    }
+    /* Form */
+    article.kontaktformular {
+        max-width: 500px;
+        width: 100%;
+        justify-self: center;
+    }
+    form {
+        font-family: "Alan Sans";
+    }
+    .form-input {
+        position: relative;
+        height: 85px;
+        textarea:focus-visible,
+        input:focus-visible {
+            outline: 1px solid var(--color-dark);
+            background-color: rgba(154, 250, 117, 0.2);
+        }
+    }
+    input {
+        height: 40px;
+        border: 1px solid var(--color-dark);
+        border-radius: 50px;
+        padding-inline: 1rem;
+        width: 100%;
+    }
+    input:not(:placeholder-shown), 
+    textarea:not(:placeholder-shown) {
+        background-color: rgba(154, 250, 117, 0.3);
+        font-weight: 500;
+    }
+    input:autofill,
+    input:-webkit-autofill, 
+    textarea:autofill, 
+    textarea:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #ddf8c8 inset;
+        -webkit-text-fill-color: var(--color-dark);
+    }
+    .message-box {
+        height: 140px;
+    }
+    textarea {
+        border: 1px solid var(--color-dark);
+        border-radius: 20px;
+        padding: .5rem 1rem;
+        width: 100%;
+    }
+    label {
+        padding-left: 1rem;
+    }
+    .form-input:has(:user-invalid) {
+        input,
+        textarea {
+            border-color: red;
+            outline: 1px solid red;
+        }
+        .error-message {
+            display: block;
+            position: absolute;
+        }
+        span {
+            color: red;
+        }
+    }
+    .b1 {
+    bottom: 1px;
+    }
+    .error-message {
+        display: none;
+        font-size: 14px;
+        color: red;
+        padding-left: 1rem;
+    }
+    #formResponse {
+        font-weight: 700;
+        padding-bottom: .5rem;
+    }
+
+    /* Desktop ***************************************/
+    @media (min-width: 800px) {
+        .desktop1-1 {
+            grid-template-columns: 1fr 1fr;
+            max-width: 1264px;
+            width: 100%;
+            justify-self: center;
+            margin: 0;
+            article {
+                padding-inline: 2rem;
+                height: fit-content;
+                gap: 1rem;  
+            }
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            max-width: 1264px;
+            width: 100%;
+            justify-self: center;
+            .hero-img {
+                order: 1;
+                mask-image: url("../assets/wave-long.png");
+                mask-repeat: no-repeat;
+                mask-size: cover;
+            }
+            .grid {
+                padding: 3rem 2rem;
+            }
+        }
+        .kontaktformular, .wave-img, .om {
+            grid-row: span 2;
+        }
+        article.wave-img {
+            padding: 0;
+        }
+    }
+</style>
+
+<script>
+    const contactForm = document.getElementById("contactForm") as HTMLFormElement;
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault(); // Gør så der ikke dukker browserens default fejl besked op, den er grim (lol), og vi har lavet vores egen.
+
+  const form = event.target as HTMLFormElement; //Vores formular når der er blevet trykket submit såfremt alle required felter er fyldt ud
+  const responseMessage = document.getElementById("formResponse") as HTMLDivElement; //En container der er skjult, men bliver synlig når besked om success/error dukker op
+
+  // Package the form data into a format the server expects
+  const formData = new FormData(form);
+
+  // Taget ud fra hvad jeg kunne læse mig til om netlify's form syntax. Fetch fanger al data skrevet i input felterne og formatterer det til formData (output klar?), som vi så ikke for at se her, men som skulle kunne opfanges og ses via netlifys form detection.
+  fetch(form.action, {
+    method: form.method,
+    body: formData,
+    headers: {
+      Accept: "application/json",
+    },
+  })
+    .then((response) => { //Når den har fetchet så:
+      if (response.ok) { //Hvis serveren godkender fetchen så tilføjer vi en succes besked i HTML'en, inde i den container vi har lavet til det.
+        responseMessage.style.display = "block";
+        responseMessage.style.color = "green";
+        responseMessage.innerText = "Tak, din besked er blevet sendt.";
+        form.reset(); // Tømmer inputtet i felterne, for at visualisere at din besked blev sendt/er "videre"?
+      } else { //Hvis planen ovenover fejler, så laver vi en fejl som....
+        throw new Error("Besked blev ikke sendt.");
+      }
+    })
+    .catch((error)  => { //...som vi så griber i luften!! (sejt) også laver vi en fejl besked, på samme måde som før. 
+      responseMessage.style.display = "block";
+      responseMessage.style.color = "red";
+      responseMessage.innerText = "Besked blev ikke sendt. Der var et problem ved afsendelsen af din besked";
+    });
+});
+</script>
