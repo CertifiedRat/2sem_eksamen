@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Layout from "../../layouts/Layout.astro"
+import Readmore from "../../components/Readmore.astro"
+
+export async function getStaticPaths() {
+    const url = "https://yhsaovlngneucpmbibal.supabase.co/rest/v1/";
+    const tabel = "animals";
+
+    const key = "sb_publishable_3pfo1tnW800K51lu2iyY6g_iZr-7TPL";
+
+    const options = {
+        headers: {
+            apikey: key
+        }
+    }
+
+    const response = await fetch(url + tabel, options);
+    const animals = await response.json();
+
+    const categories = [...new Set(animals.map((animal) => animal.category))];
+    return categories.map((category) => {
+        const categoryAnimals = animals.filter((animal) => animal.category === category);
+
+        return {
+            params: { singlepage: category },
+            props: {
+                category,
+                animals: categoryAnimals,
+                categoryInfo: categoryAnimals[0],
+            },
+        };
+    });
+}
+
+const { category, animals, categoryInfo } = Astro.props;
+---
+
+<Layout title={category}>
+  <h1>{category}</h1>
+  {categoryInfo.cat_desc && <p>{categoryInfo.cat_desc}</p>}
+  {categoryInfo.video && <video src={categoryInfo.video} width="100%" muted playsinline />}
+  {animals.map((animal) => (
+    <Readmore     
+    title={animal.name}
+    desc={animal.desc_short}
+    desc2={animal.desc_long}
+    image={animal.img}
+    />
+  ))}
+</Layout>
+<!-- desc, desc2, image -->
