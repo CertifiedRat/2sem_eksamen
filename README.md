@@ -96,182 +96,147 @@ Projektet er opdelt i astro og css filer, under src.
 
 ---
 
+```diff
+- Alt indhold herfra og ned er udarbejdet med AI (Gemini) som sparring, grundet tidsmangel.
+```
+
+---
+
 ## Hvordan koden fungerer
 
-Vi har opdelt JavaScript, så hver side har sin egen fil.
+Vi har bygget sitet i Astro, hvor hver side og komponent indeholder sin egen frontmatter-logik (`---`), HTML-struktur, lokal `<style>` og eventuelle client-side `<script>`-tags.
 
-### index.js
-
-Bruges på forsiden.
-Her bliver indhold vist dynamisk, fx links eller kategorier.
-
-### recipelist.js
-
-Henter data fra Rest API'et og viser en liste med opskrifter på siden.
+Til dyrekategorierne bruger vi Astros `getStaticPaths()` til at generere de 4 undersider dynamisk ud fra én enkelt skabelon.
 
 **Flow:**
 
-1. Siden loader
-2. JavaScript kører
-3. Data hentes fra Rest API
-4. Data bliver gennemgået med loop
-5. HTML bliver indsat i DOM'en
-6. Brugeren kan klikke på en opskrift
+1. Astro henter alle rækker fra `animals`-tabellen i Supabase ved build-time.
+2. De unikke kategorier udtrækkes med `new Set()`.
+3. Hver kategori oprettes som en dynamisk route (`params: { singlepage: category }`) og modtager sine tilhørende dyr som `props`.
+4. Siden renderer kategoriens introduktion samt alle dyr via komponenten `Readmore.astro`.
 
-### recipedetails.js
+### Oversigter og navigation (`index.astro`, `dyr.astro`, `produkter.astro`, `Header.astro`)
 
-Bruges til detaljesiden. Den læser et id fra URL'en og henter derefter den rigtige opskrift fra Rest API'et.
+- **Header.astro:** Henter kategorierne fra `animals`-tabellen for automatisk at bygge dropdown-menuen under "Vores dyr", og bruger client-side JavaScript til at åbne/lukke burgermenu og dropdown.
+- **index.astro & dyr.astro:** Henter `animals` (og på forsiden de første 6 `brands` via `?limit=6`) og filtrerer kategorikortene ved hjælp af `existingCategories.has(category)`, så kun aktive kategorier vises.
+- **produkter.astro:** Henter alle logoer og navne fra `brands`-tabellen og viser dem i et responsivt CSS-grid.
 
-Det gør det muligt at genbruge den samme HTML-side til mange opskrifter. I stedet for at lave én side per opskrift, bruger vi ét id i URL'en til at vise det rigtige indhold.
+### Kontaktformular (`kontakt.astro`)
 
-### form.js
-
-Styrer formularen og validering af inputfelter.
-
-Denne fil bruges til at sikre, at brugeren udfylder formularen korrekt. Det gør formularen mere brugervenlig og mindsker fejl.
+Formularen er sat op med `data-netlify="true"` samt et skjult `_honey`-felt mod spam. Et client-side `<script>` fanger `submit`-eventet, pakker felterne med `new FormData(form)` og sender dem asynkront med `fetch()`, hvorefter brugeren får vist en grøn succes- eller rød fejlbesked i `#formResponse`.
 
 ---
 
 ## Navngivning
 
-Vi har navngivet vores filer, variabler og funktioner så de så tydeligt som muligt er selvforklarende.
+Vi har navngivet vores filer, komponenter, variabler og CSS classes, så de er tydelige og selvforklarende som muligt
 
-### Eksempler på variabler
-
-```javascript
-const recipeContainer;
-const recipeId;
-const selectedCategory;
-```
-
-### Eksempler på funktioner
-
-```javascript
-fetchRecipes();
-showRecipes();
-showRecipeDetails();
-validateForm();
-```
-
-Vi har brugt camelCase i JavaScript, fordi det gør koden mere ensartet og lettere at læse.
+- **Astro-komponenter:** PascalCase (`Header.astro`, `Footer.astro`, `InfoBanner.astro`, `Readmore.astro`).
+- **Sider:** små bogstaver (`index.astro`, `dyr.astro`, `pasning.astro`, `produkter.astro`, `kontakt.astro`) samt dynamisk route `[singlepage].astro`.
+- **JavaScript-konstanter:** camelCase (f.eks. `animalsData`, `brandsData`, `categoryCards`, `existingCategories`, `contactForm`).
+- **CSS-variabler & classes:** Beskrivende navne i `custom.css` (f.eks. `--color-green950`, `--color-light`) samt layoutklasser som `.grid1-1` og `.desktop2-3`.
 
 ---
 
 ## Kommentarer i koden
 
-Vi har kommenteret de steder i koden, hvor det giver mening.
-Fx ved funktioner, fetch-kald og steder hvor der sker DOM-manipulation.
+Vi har primært kommenteret de steder i koden, hvor det har hjulpet os at beskrive processer step-by-step, for at styrke vores egen forståelse..
+Fx ved filtrering af kategorier fra Supabase, håndtering af formular-fetch og event listeners i menuen.
 
 **Eksempel:**
 
-```javascript
-// Henter opskrifter fra Rest API'et
-async function fetchRecipes() {
-  const res = await fetch(apiURL);
-  const data = await res.json();
-  return data.recipes;
-}
-```
+```js
+// Henter data fra animals-tabellen i Supabase og finder unikke kategorier
+const response = await fetch(url + tabel, options);
+const animals = await response.json();
 
-Vi har prøvet ikke at skrive kommentarer til helt åbenlyse ting, men kun dér hvor det hjælper forståelsen.
+const categories = [...new Set(animals.map((animal) => animal.category))];
+```
 
 ---
 
 ## Data og JSON-struktur
 
-Vi henter data fra et API i JSON-format.
+Vi henter data fra to tabeller i Supabase REST API i JSON-format: `animals` og `brands`.
 
-**Et objekt kan fx se sådan ud:**
+**Et objekt fra `animals`-tabellen indeholder følgende felter:**
 
 ```json
 {
-  "id": 1,
-  "title": "Opskriftsnavn",
-  "description": "Kort beskrivelse",
-  "category": "dessert",
-  "cookTime": 45,
-  "servings": 4,
-  "thumbnail": "billede.jpg"
+  "category": "Gnavere & Kaniner",
+  "cat_desc": "Beskrivelse af dyrekategorien...",
+  "video": "/video.mp4",
+  "name": "Marsvin",
+  "desc_short": "Kort introduktion til arten...",
+  "desc_long": "Uddybende pasningsvejledning...",
+  "img": "billede-url.webp",
+  "credit": "Fotograf / kilde"
 }
 ```
 
 ### Felter vi bruger
 
-- **id** – bruges til at sende brugeren videre til detaljesiden
-- **title** – opskriftsnavn
-- **description** – beskrivelse af opskriften
-- **category** – opskriftkategori (fx dessert, hovedret, forret)
-- **cookTime** – tilberedningstid i minutter
-- **servings** – antal portioner
-- **thumbnail** – opskriftsbillede
+**Fra `animals`-tabellen:**
+
+- **category** – bruges til URL-parameter (`[singlepage]`), filtrering og dropdown-menu
+- **cat_desc** & **video** – vises i intro-sektionen på kategoriens underside
+- **name**, **desc_short**, **desc_long**, **img** & **credit** – sendes som props til `Readmore.astro`-komponenten for hvert dyr
+
+**Fra `brands`-tabellen:**
+
+- **brandname** – bruges til dynamisk `alt`-tekst på logoerne
+- **img** – URL til brandets logo
 
 ---
 
 ## Formular og validering
 
-Vi har lavet en formular, hvor brugeren kan indtaste oplysninger.
+I `kontakt.astro` har vi lavet en kontaktformular med både HTML-validering, moderne CSS-fejlvisning og JavaScript-håndtering.
 
-**HTML-validering:**
+**Validering:**
 
-- `required` – feltet skal udfyldes
-- `type="email"` – validerer email-format
-- `type="number"` – accepterer kun tal
-
-Det sikrer, at brugeren ikke kan sende formularen, hvis felterne ikke er udfyldt korrekt.
+- `required` – på navn, e-mail, emne og besked
+- `type="email"` – validerer gyldigt e-mailformat
+- **CSS `:has(:user-invalid)`** – markerer ugyldige felter med rød kant og viser en brugerdefineret fejlbesked (`.error-message`) efter brugeren har trykket send uden at udfylde de påkrævede felter
+- **Spam-beskyttelse** – skjult honeypot-felt (`name="_honey"`)
 
 ---
 
 ## Git og branches
 
-Vi har brugt GitHub til at samarbejde om projektet.
-
-Vi har arbejdet med branches, så vi ikke sad og ændrede i det samme på samme tid.
-
-Vi navngav branchene med feature først og navnet på den, der lavede branchen til sidst.
-
-### Eksempler på branches
-
-- `feature-forside-steen`
-- `feature-opskriftsliste-peter`
-- `feature-detaljeside-karsten`
-- `feature-formular-pia`
+Vi har brugt GitHub til versionsstyring og samarbejde. Vi har arbejdet på separate branches for at undgå merge-konflikter, mens vi kodede forskellige sider og komponenter.
 
 ### Workflow
 
-1. Lave en branch med feature-navn og eget navn til sidst
-2. Kode en feature
-3. Committe ændringer
-4. Pushe til GitHub
-5. Merge til main når det virkede
-
-Det gjorde det nemmere at holde styr på, hvem der lavede hvad.
+1. Opret en ny branch ud fra `main`
+2. Kod og test komponenten eller siden lokalt
+3. Commit ændringer med beskrivende beskeder
+4. Push til GitHub og merge til `main`, når funktionen er testet og virker
 
 ---
 
 ## Bæredygtighed
 
-Vi har tænkt bæredygtighed ind i projektet ved at holde page weight under 250 kb samt en enkel informationasarkitektur.
+Vi har arbejdet med digital bæredygtighed og performance for at holde sidens datamængde nede.
 
 **Tiltag:**
 
-- Ingen videoer
-- Ingen tunge frameworks
-- Genbruge af kode
-- Optimerede billeder
+- **Static Site Generation (SSG):** Astro bygger siderne til statisk HTML og CSS ved build-time uden tunge JavaScript-frameworks.
+- **Billedoptimering:** Vi bruger Astros indbyggede `<Image />`-komponent og `.webp`-format til lokale billeder, ikoner og logoer.
+- **Komponentgenbrug:** `Layout.astro`, `Header.astro`, `Footer.astro`, `InfoBanner.astro` og `Readmore.astro` genbruges på tværs af sitet.
+- **Nativ HTML-interaktivitet:** På `pasning.astro` bruger vi semantiske `<details>`- og `<summary>`-tags til FAQ-accordions i stedet for JavaScript.
 
 ---
 
 ## Udfordringer undervejs
 
-En af vores udfordringer var at få data fra Rest API’et vist korrekt på siderne.
-Det var også lidt svært at få id med videre i URL’en til detaljesiden.
+Under udviklingen stødte vi på en del udfordringer, bl.a med at filtrere og mappe data fra Supabase korrekt til de dynamiske routes. Vi havde også udfordringer med at fjerne browserens standard fejlbesked, fra vores kontaktformular, på trods af at bruge `event.preventDefault()`, som vist i undervisningen.
 
 **Løsninger:**
 
-- Console.logge data undervejs
-- Teste fetch-kald separat
-- Bruge URLSearchParams
-- Dele opgaverne mere tydeligt i gruppen
+- Brug af `console.log()` til at inspicere arrays og objekter fra Supabase
+- Brug af `new Set()` til at undgå dubletter af dyrekategorier
+- Mere tid til at teste `event.preventDefault()`?
 
 ---
 
@@ -279,59 +244,15 @@ Det var også lidt svært at få id med videre i URL’en til detaljesiden.
 
 Hvis vi skulle arbejde videre med projektet, kunne vi forbedre det ved at tilføje:
 
-- Søgefunktion
-- Error handling
-- Loading state
+- Færdigudvikling af `fisk.astro` med dynamisk fiskeliste fra Supabase, inkl. en øge- og filtreringsfunktion
+- Oprydning af de midlertidige statiske links på `dyr.astro`, så alle kategorikort styres 100 % fra Supabase
+- Planlægge vores Supabase tables bedre, baseret på hvilket indhold vi skal hente, og hvor det skal vises.
 
 ---
 
 ## Gruppemedlemmer
 
-- Steen I. Sko
-- Peter Pedal
-- Karsten Lange Løgstrup
-- Pia Planlægger
-
-# Astro Starter Kit: Minimal
-
-```sh
-npm create astro@latest -- --template minimal
-```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Laura Sandra Tagholm Hansen
+- Johanne Hagsten Staal
+- Nikoline Bønnelykke
+- Caroline Lydom
