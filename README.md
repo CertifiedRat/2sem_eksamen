@@ -1,54 +1,98 @@
-# Teknisk dokumentation – [Projektets navn]
+# Teknisk dokumentation – [2. Semester Eksamen]
 
 ## Om projektet
 
-Dette projekt er lavet som en del af vores 2. Semester eksamen
-Vi har lavet et dynamisk website med HTML, CSS og JavaScript, hvor indholdet bliver hentet fra et Rest API.
+Dette projekt er vores tekniske løsning af vores re-design af Østerbro Dyrehandel, i forbindelse med af vores 2. Semester eksamensprojekt.
+Vi har kodet vores løsning i Astro, med både statiske og dynamiske sider, der henter data fra vores API tables i Supabase.
 
 Sitet består af flere sider, hvor brugeren kan:
+Sitet består af de samme sider som vist i vores prototype, inklusivt alle dynamiske dyre-kategori undersider. På tværs af siderne kan brugeren bl.a:
 
-- se en liste med indhold
-- klikke sig videre til en detaljeside
-- bruge filtrering
+- Læse om de dyr butikken ofte forhandler
+- Se (og pause) videoer
+- finde information om Ofte stillede spørgsmål
 - udfylde en formular
 
 ## Links
 
-- GitHub repository: [indsæt link]
-- GitHub Pages: [indsæt link]
-- Figma: [indsæt link]
-- Trello: [indsæt link]
+- GitHub repository: [[CertifiedRat/2sem_eksamen](https://github.com/CertifiedRat/2sem_eksamen)]
+- Netlify: [[2semester-eksamen](https://2semester-eksamen.netlify.app/)]
+- Figma: [[Figma Design](https://www.figma.com/design/oUApvBAND9ZNOD1WxaeT7R/Team-3---Eksamen?node-id=81-35&t=reOAwMgUS4YCj0x0-1)] [[Figma Figjam](https://www.figma.com/board/yKHYo2dSmyrvADGOnkafSe/Eksamens-rodekasse?node-id=0-1&t=eBSp7Ws7mphLd99Y-1)]
 
 ---
 
 ## Projektstruktur
 
-Projektet er opdelt i HTML, CSS og JavaScript-filer.
+Projektet er opdelt i astro og css filer, under src.
 
 ```
-project/
-├── index.html
-├── recipelist.html
-├── recipedetails.html
-├── form.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── index.js
-│   ├── recipelist.js
-│   ├── recipedetails.js
-│   └── form.js
-└── README.md
+2sem_eksamen/
+    ├── .astro/
+    ├── .vscode/
+    ├── node_modules/
+    ├── public/
+    │   └── (favicon og video filer)
+    ├──src/
+    │   ├── assets/
+    │   │   └── (billede filer)
+    │   ├── components/
+    │   │   ├── Footer.astro
+    │   │   ├── Header.astro
+    │   │   ├── InfoBanner.astro
+    │   │   └── Readmore.astro
+    │   ├── layouts/
+    │   │   └── Layout.astro
+    │   ├── pages/
+    │   │   ├── dyr-undersider/
+    │   │   │   ├── [singlepage].astro
+    │   │   │   └── fisk.astro
+    │   │   ├── dyr.astro
+    │   │   ├── index.astro
+    │   │   ├── kontakt.astro
+    │   │   ├── pasning.astro
+    │   │   └── produkter.astro
+    │   └── styles/
+    │       ├── custom.css
+    │       └── global.css
+    ├── .gitignore
+    ├── AGENTS.md
+    ├── astro.config.mjs
+    ├── package-lock.json
+    ├── package.json
+    ├── README.md
+    └── tsconfig.json
 ```
 
 ### Filbeskrivelser
 
-- **index.html** – forsiden
-- **recipelist.html** – viser en liste med data fra API'et
-- **recipedetails.html** – viser detaljer om en valgt opskrift
-- **form.html** – indeholder formularen
-- **style.css** – styrer designet
-- **JavaScript-filer** – styrer det dynamiske indhold på de forskellige sider
+**assets/** - (mappe til vores lokale billeder, logo og andet grafik)
+
+**components/** - (mappe til vores komponenter)
+
+- **Header.astro** - header menu og styling i lokal css, og lokalt js script.
+- **Footer.astro** - footer menu og styling i lokal css.
+- **InfoBanner.astro** - banner med kontakt informationer, adresse og åbningstider.
+- **Readmore.astro** - "Læs mere" accordion og info box til dynamiske undersider.
+
+**layouts/** (side layout)
+
+- **Layout.astro** - Generelt HTML med astro prop til sidens titel.
+
+**pages/** (sider)
+
+- **index.astro** – forsiden
+- **pasning.astro** – viser bur dimensioner i et grid, og en accordion med FAQ
+- **kontakt.astro** – viser kontakt info og en kontaktformular
+- **produkter.astro** – viser brands forhandlet af butikken, hentet fra supabase API
+- **dyr.astro** - oversigt og links til dyre undersider
+- **dyr-undersider/**
+- - **[singlepage].astro** – dynamisk side og indhold, hentet fra supabase API (4 sider)
+- - **fisk.astro** – dynamisk indhold, hentet fra supabase API
+
+**styles/** (globale stylesheets)
+
+- **custom.css** - vores farver i alle lysstyrker, som variabler
+- **global.css** - global styling
 
 ---
 
