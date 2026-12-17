@@ -217,17 +217,25 @@ nav.menuopen .headermenu {
 const menuIkon = document.querySelector(".menuikon");
 const nav = document.querySelector(".headernav");
 const dropdown = document.querySelector(".dropdown");
+const dropdownTitle = document.querySelector(".dropdown-title");
+const dropdownIndhold = document.querySelector(".dropdown-indhold");
 
-if (menuIkon && nav) {
-  menuIkon.addEventListener("click", () => {
+
+  menuIkon?.addEventListener("click", () => {
     menuIkon.classList.toggle("menuopen");
-    nav.classList.toggle("menuopen");
+    nav?.classList.toggle("menuopen");
   });
-}
 
-if (dropdown) {
-  dropdown.addEventListener("click", () => {
-    dropdown.classList.toggle("open");
+  dropdown?.addEventListener("click", () => {
+    dropdown?.classList.toggle("open");
   });
-}
+
+  //Åbner ved hover
+  dropdownTitle?.addEventListener("mouseenter", () => {
+    dropdown?.classList.toggle("open");
+  })
+  dropdownIndhold?.addEventListener("mouseleave", () => {
+    dropdown?.classList.toggle("open");
+  })
+
 </script>
