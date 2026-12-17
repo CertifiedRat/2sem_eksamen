@@ -37,16 +37,67 @@ const { category, animals, categoryInfo } = Astro.props;
 ---
 
 <Layout title={category}>
-  <h1>{category}</h1>
-  {categoryInfo.cat_desc && <p>{categoryInfo.cat_desc}</p>}
-  {categoryInfo.video && <video src={categoryInfo.video} width="100%" muted playsinline />}
-  {animals.map((animal) => (
-    <Readmore     
-    title={animal.name}
-    desc={animal.desc_short}
-    desc2={animal.desc_long}
-    image={animal.img}
-    />
-  ))}
+    <section class="intro">
+        <article>
+            <h1>{category}</h1>
+            {categoryInfo.cat_desc && <p>{categoryInfo.cat_desc}</p>}
+        </article>
+            {categoryInfo.video && <video src={categoryInfo.video} width="100%" playsinline muted loop autoplay />}
+    </section>
+    <section>
+        <article>
+            <h2>Arter og racer</h2>
+            <p>Vi har altid lidt forskelligt udvalg i butikken, så for at se hvilke dyr vi har i butikken lige nu, så kom forbi os eller giv os et kald. Sving eventuelt forbi vores instragram, hvor vi ugentligt poster nye dyr, nyheder og tilbud. Her kan du se og læse lidt om de arter og racer vi næsten altid har.</p>
+            {animals.map((animal) => (
+                <Readmore     
+                title={animal.name}
+                desc={animal.desc_short}
+                desc2={animal.desc_long}
+                image={animal.img}
+                credits={animal.credit}
+                />
+            ))}
+        </article>
+    </section>
 </Layout>
-<!-- desc, desc2, image -->
+
+<style>
+article {
+    display: grid;
+    padding-inline: 1.5rem;
+    gap: 1.5rem;
+}
+section {
+    max-width: 1264px;
+    width: 100%;
+    justify-self: center;
+    margin-bottom: 6rem;
+}
+.intro article {
+    padding-block: 3rem 1.5rem;
+}
+@media (min-width: 800px) {
+    video {
+        aspect-ratio: 4/3;
+        object-fit: cover;
+    }
+    .intro {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+    }
+    video {
+        mask-image: url("../../assets/wave.webp");
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+    .intro article {
+        padding-block: 0;
+        height: min-content;
+        align-self: center;
+        padding-right: 1rem;
+    }
+    article {
+        padding-inline: 2rem;
+    }
+}
+</style>

@@ -1,9 +1,12 @@
 ---
-const {title, desc, desc2, image} = Astro.props;
+const {title, desc, desc2, image, credits} = Astro.props;
 ---
 <article class="frame">
     <h3>{title}</h3>
-    <img src={image} alt={title} />
+    <div class="img-box">
+        <img src={image} alt={title} />
+        <p class="credentials">{credits}</p>
+    </div>
     <p>{desc}</p>
     <div class="scnd-desc">
         <div class="scnd-desc-inner">
@@ -18,10 +21,11 @@ const {title, desc, desc2, image} = Astro.props;
 <style>
     article {
         display: grid;
-        padding-inline: 1.5rem;
     }
     img {
         border-radius: 10px;
+        aspect-ratio: 1/1;
+        object-fit: cover;
     }
     .expand {
         font-weight: 600;
@@ -44,6 +48,7 @@ const {title, desc, desc2, image} = Astro.props;
         display: flex;
         color: var(--color-orange400);
         cursor: pointer;
+        padding-block: .5rem;
         p {
             content: "Læs mere";
         }
@@ -57,13 +62,18 @@ const {title, desc, desc2, image} = Astro.props;
     .flex.open p::content {
         content: "Vis mindre";
     }
-    @media (min-width: 800px) {
+    .credentials {
+        font-size: 14px;
+        opacity: .4;
+        padding-bottom: .5rem;
+    }
+    @media (min-width: 600px) {
         article {
             grid-template-columns: 1fr 2fr;
+            max-width: 1000px;
+            column-gap: 3rem;
         }
-        img {
-            aspect-ratio: 1/1;
-            object-fit: cover;
+        .img-box {
             grid-column: 1/2;
             grid-row: 1/6;
         }
@@ -71,21 +81,16 @@ const {title, desc, desc2, image} = Astro.props;
 </style>
 
 <script>
-    const frame = document.querySelectorAll(".frame");
-    const readMore = document.querySelector(".flex");
-    const text = document.querySelector(".scnd-desc")
-    frame.forEach(element => {
-    readMore?.addEventListener("click", () => {
-        const isOpen = text?.classList.toggle("open") ?? false;
-        text?.classList.toggle("open", isOpen);
-        readMore.classList.toggle("open");
-        
-        const btnText = readMore.querySelector(".expand");
-        if (btnText) {
-            btnText.textContent = isOpen ? "Vis mindre" : "Læs mere";
-        }
 
-    })
+    
+    const readMore = document.querySelector(".flex");
+    const text = document.querySelector(".scnd-desc");
+    const btnTxt = document.querySelector(".expand");
+    const frame = document.querySelectorAll(".frame");
+    readMore?.addEventListener("click", () => {
+        readMore?.classList.toggle("open");
+        text?.classList.toggle("open");
+        // btnTxt?.innerHTML = "Vis mindre";
         
     });
 </script>

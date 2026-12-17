@@ -224,14 +224,20 @@ import fokuspaadyr from "../assets/fokuspaadyr.webp"
     }
 </style>
 
-<script>
-    const contactForm = document.getElementById("contactForm") as HTMLFormElement;
-    contactForm.addEventListener("submit", function (event) {
+<script> 
+    //for at quote Karsten: "Noglegange skal man bare give op"
+    const contactForm = document.getElementById("contactForm");
+    contactForm?.addEventListener("invalid", (e) => {
+        e.preventDefault();
+    })
+    contactForm?.addEventListener("submit", (event) => {
         event.preventDefault(); // Gør så der ikke dukker browserens default fejl besked op, den er grim (lol), og vi har lavet vores egen.
+    true});
 
-  const form = event.target as HTMLFormElement; //Vores formular når der er blevet trykket submit såfremt alle required felter er fyldt ud
-  const responseMessage = document.getElementById("formResponse") as HTMLDivElement; //En container der er skjult, men bliver synlig når besked om success/error dukker op
+  const form = event.target; //Vores formular når der er blevet trykket submit såfremt alle required felter er fyldt ud
+  const responseMessage = document.getElementById("formResponse"); //En container der er skjult, men bliver synlig når besked om success/error dukker op
 
+ 
   // Package the form data into a format the server expects
   const formData = new FormData(form);
 
@@ -258,5 +264,5 @@ import fokuspaadyr from "../assets/fokuspaadyr.webp"
       responseMessage.style.color = "red";
       responseMessage.innerText = "Besked blev ikke sendt. Der var et problem ved afsendelsen af din besked";
     });
-});
+
 </script>
