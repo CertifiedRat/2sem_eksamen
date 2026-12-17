@@ -15,6 +15,7 @@ import krybdyr from "../assets/krybdyr.webp"
 
 const apiurl = "https://yhsaovlngneucpmbibal.supabase.co/rest/v1/";
 const brandsTable = "brands";
+const animalsTable = "animals"
 
 const key = "sb_publishable_3pfo1tnW800K51lu2iyY6g_iZr-7TPL";
 const options = {
@@ -25,8 +26,28 @@ const options = {
 
 const brandsResponse = await fetch(`${apiurl}${brandsTable}?limit=6`, options);
 const brandsData = await brandsResponse.json();
-
 // console.log("brandsData", brandsData);
+
+const animalsResponse = await fetch(apiurl + animalsTable, options);
+const animalsData = await animalsResponse.json();
+
+//Jeg har sparret med VS Code Copilot for at lære hvordan jeg kan vælge sortere/filtrere hvilke dele af min API jeg vil vise
+//Forklaringerne er med mine egne ord/egen forståelse så de er muligvis ikke 100% korrekte hehe
+//En konstant der er et array med hver kategori
+const categories = [...new Set(animalsData.map((animal) => animal.category))]; 
+console.log(categories)
+
+//Da jeg allerede havde importeret billeder til kategorierne, og ikke har nogle til dette formål i mit table, laver jeg endnu en konstant der er et array
+const existingCategories = new Set(
+  animalsData.map((animal) => animal.category)
+);
+const categoryCards = [
+  { category: "Gnavere & Kaniner", image: gnavere, alt: "Et marsvin" },
+  { category: "Fugle", image: fugle, alt: "To dværgpapegøjer" },
+  { category: "Insekter & Spindlere", image: insekter, alt: "En knæler" },
+  { category: "Krybdyr & Amfibier", image: krybdyr, alt: "To gekkoer" },
+];
+
 ---
 
 
@@ -83,11 +104,15 @@ const brandsData = await brandsResponse.json();
 			<h2>Dyr vi forhandler</h2>
 			<p>Al salg sker fysisk i vores butik, men her kan du klikke ind og se lidt om de dyr vi ofte har i butikken. Vores side med fisk & skaldyr bliver opdateret jævnligt, så du kan se vores aktuelle udvalg. Hvis du leder efter et specifikt dyr/art, så tøv ikke med at kontakte os, vi gør vores bedste for at efterkomme ønsker.</p>
 			<div class="grid1-1 dyreudvalg">
-				<a href="/" class="dyre-link"><Image src={gnavere} alt="Foto af et marsvin" /><p></p><p>Kaniner & Gnavere</p></a>
+				{categoryCards
+					.filter(({ category }) => existingCategories.has(category))
+					.map(({ category, image, alt }) => (
+    					<a href={`/dyr-undersider/${category}`} class="dyre-link">
+      						<Image src={image} alt={alt} />
+      						<p>{category}</p>
+    					</a>
+  					))}
 				<a href="/" class="dyre-link"><Image src={fisk} alt="Foto af en blå reje" /><p>Fisk & Skaldyr</p></a>
-				<a href="/" class="dyre-link"><Image src={fugle} alt="Foto af to dværgpapegøjer" /><p></p><p>Fugle</p></a>
-				<a href="/" class="dyre-link"><Image src={insekter} alt="Foto af knæler" /><p></p><p>Insekter & Spindlere</p></a>
-				<a href="/" class="dyre-link"><Image src={krybdyr} alt="Foto af to gekkoer" /><p></p><p>Krybdyr & Amfibier</p></a>
 			</div>
 		</article>
 	</section>

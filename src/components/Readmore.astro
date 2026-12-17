@@ -1,0 +1,91 @@
+---
+const {title, desc, desc2, image} = Astro.props;
+---
+<article class="frame">
+    <h3>{title}</h3>
+    <img src={image} alt={title} />
+    <p>{desc}</p>
+    <div class="scnd-desc">
+        <div class="scnd-desc-inner">
+            <p>{desc2}</p>
+        </div>
+    </div>
+    <div class="flex">
+        <p class="expand">Læs mere</p><span class="chevron material-symbols-outlined">keyboard_arrow_down</span>
+    </div>
+</article>
+
+<style>
+    article {
+        display: grid;
+        padding-inline: 1.5rem;
+    }
+    img {
+        border-radius: 10px;
+    }
+    .expand {
+        font-weight: 600;
+        text-decoration: underline;
+    }
+    .scnd-desc {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+    }
+
+    .scnd-desc.open {
+    grid-template-rows: 1fr;
+    }
+
+    .scnd-desc-inner {
+    overflow: hidden;
+    }
+    .flex {
+        display: flex;
+        color: var(--color-orange400);
+        cursor: pointer;
+        p {
+            content: "Læs mere";
+        }
+    }
+    span {
+        transition: .4s ease-in-out;
+    }
+    .flex.open span {
+        rotate: 180deg;
+    }
+    .flex.open p::content {
+        content: "Vis mindre";
+    }
+    @media (min-width: 800px) {
+        article {
+            grid-template-columns: 1fr 2fr;
+        }
+        img {
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            grid-column: 1/2;
+            grid-row: 1/6;
+        }
+    }
+</style>
+
+<script>
+    const frame = document.querySelectorAll(".frame");
+    const readMore = document.querySelector(".flex");
+    const text = document.querySelector(".scnd-desc")
+    frame.forEach(element => {
+    readMore?.addEventListener("click", () => {
+        const isOpen = text?.classList.toggle("open") ?? false;
+        text?.classList.toggle("open", isOpen);
+        readMore.classList.toggle("open");
+        
+        const btnText = readMore.querySelector(".expand");
+        if (btnText) {
+            btnText.textContent = isOpen ? "Vis mindre" : "Læs mere";
+        }
+
+    })
+        
+    });
+</script>

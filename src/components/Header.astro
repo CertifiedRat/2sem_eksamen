@@ -2,6 +2,21 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-hvid.webp'; 
 import logoGreen from '../assets/logo-green.webp'; 
+
+const apiurl = "https://yhsaovlngneucpmbibal.supabase.co/rest/v1/";
+const animalsTable = "animals"
+
+const key = "sb_publishable_3pfo1tnW800K51lu2iyY6g_iZr-7TPL";
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const response = await fetch(apiurl + animalsTable, options);
+const animals = await response.json();
+
+const categories = [...new Set(animals.map((animal) => animal.category))]; 
 ---
 <!-- <Image src={} alt="" /> -->
 <header>
@@ -20,11 +35,12 @@ import logoGreen from '../assets/logo-green.webp';
             <span id="chevron" class="material-symbols-outlined">keyboard_arrow_down</span>
           </div>
           <div class="dropdown-indhold">
-            <a href="/">Gnavere & Kaniner</a>
+            {categories.map((category) => (
+              <a href={`/dyr-undersider/${category}`}>
+                {category}
+              </a>
+            ))}
             <a href="/">Fisk & Skaldyr</a>
-            <a href="/">Fugle</a>
-            <a href="/">Insekter & Spindlere</a>
-            <a href="/">Krybdyr & Amfibier</a>
           </div>
         </li>
         <li><a href="/pasning">Pasning</a></li>
