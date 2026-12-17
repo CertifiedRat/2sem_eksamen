@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro"
 import frontDesk from "../assets/frontdisk.webp"
 import InfoBanner from '../components/InfoBanner.astro';
 import fokuspaadyr from "../assets/fokuspaadyr.webp"
+import illu from "../assets/illu-fisk.webp"
 ---
 
 
@@ -64,7 +65,9 @@ import fokuspaadyr from "../assets/fokuspaadyr.webp"
           </form>
 
         </article>
-
+        <article id="illustration">
+            <Image src={illu} alt="Illustration af en fiske stime der svømmer i en bølget form" />
+        </article>
         <article class="om">
             <h2>Om butikken</h2>
             <p>Østerbro Dyrehandel har ligget på Østerbrogade siden 1972. I mere end 50 år har vi været en fast del af kvarteret, og mange af vores kunder har handlet hos os i årtier.</p>
@@ -81,9 +84,17 @@ import fokuspaadyr from "../assets/fokuspaadyr.webp"
         </article>
     </section>
 </Layout>
-
-
 <style>
+    #illustration {
+        position: relative;
+        padding: 0;
+        z-index: -1;
+        img {
+            position: absolute;
+            place-self: center;
+            opacity: .1;
+        }
+    }
     section {
         margin-bottom: 6rem;
     }
@@ -193,6 +204,7 @@ import fokuspaadyr from "../assets/fokuspaadyr.webp"
             width: 100%;
             justify-self: center;
             margin: 0;
+            row-gap: 0;
             article {
                 padding-inline: 2rem;
                 height: fit-content;
@@ -220,6 +232,7 @@ import fokuspaadyr from "../assets/fokuspaadyr.webp"
         }
         article.wave-img {
             padding: 0;
+            align-self: center;
         }
     }
 </style>
